@@ -1,26 +1,315 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import "tailwindcss"; 
+body {
+  background-color: #111111; 
+  color: #E2E2F4;
+  @apply max-md:text-[14px] text-base;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.base{
+  background-color:#9f5df0;
+}
+.base2{
+  background-color:#4a4080;
+}
+.textbase{
+  color:#ffe0c2;
+}
+.textbase2{
+  color:#e4dfff;
+}
+.accent{
+  background-color:#89dceb;
+}
+.card{ 
+ @apply border border-[#201e18] bg-[#191919];
+}
+@keyframes pulseShimmer {
+  from {
+    background-position: -1000px;
+  }
+  to {
+     background-position: 1000px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.buttonbg{
+  box-shadow: inset 1px 7px 17px 11px #ffe0c2, 0 8px 10px -6px #0222fc ;
+  @apply text-white px-4 py-2 transition-all  duration-500 rounded-full bg-gradient-to-br  from-[#393028] to-[#393028] ;
+}
+.buttongreen{
+  @apply text-white px-4 py-2 transition-all duration-500 rounded-full bg-gradient-to-br  from-[#07f733] font-medium to-[#02970e];
+  box-shadow: inset -12px -3px 20px 2px #00000021, 0 8px 10px -6px rgb(0 0 0 / 0.1) ;
+}
+.buttonred{
+  @apply text-white px-4 py-2 transition-all duration-500 rounded-full font-medium bg-gradient-to-br  from-pink-600  to-red-500;
+  box-shadow: inset -12px -3px 20px 2px #00000021, 0 8px 10px -6px rgb(0 0 0 / 0.1) ;
+}
+ 
+.bordercolor{
+  @apply border border-[#b5b5c246];
+}
+input , select, textarea {
+  @apply border border-[#ffe1c272] shadow-2xl outline-none bg-[#48484884] rounded-xl px-3 py-2;
+  transition: all 0.3s ease-in-out;
+}
+.appear {
+  animation: appear 0.4s ease-in-out forwards;
+}
+@keyframes appear {
+  0% {
+    transform: translateX(150px);
+    scale: 0;
+  } 
+  100% {
+    scale: 1;
+    transform: translateX(-120px) translateY(100px);
+
+  } 
+}
+
+button:hover , a:hover{
+  scale: 0.99;
+  /* transition: all 0.1s ease-in-out; */
+}
+.buttonnone:hover {
+  scale: 1;
+}
+.textshadow{
+  text-shadow: -2px 1px 20px #ffffff;
+}
+
+.popupOpen{
+  animation: popupOpen 0.8s ease-in-out ;
+
+}
+
+@keyframes popupOpen {
+  0% {
+    transform: translateY(-50px);
+    /* opacity: 0; */
+    transform: translate3d(0, -50px, 0);
+    scale: 0.9;
+  }
+  50% {
+      transform: translateY(20px);
+      /* opacity: 0.5; */
+      transform: translate3d(0, 20px, 0);
+      scale: 1.05;
+    }
+  100% {
+    transform: translateY(0);
+    /* opacity: 1; */
+    transform: translate3d(0, 0, 0);
+    scale: 1;
+  }
+}
+ 
+.customclass {
+  background-color: #0000000a !important;
+  backdrop-filter: blur(50px) !important;
+  border-color: #4e56f3a8 !important;
+  border-radius: 20px !important;
+  overflow: hidden !important ;
+}
+.react-datepicker__header {
+  background-color: #ffffff2c !important;
+  backdrop-filter: blur(20px) !important;
+  color: #ffffff !important;
+  border-color: #6a71f3 !important;
+}
+.react-datepicker__day {
+  color: #967b7b !important;
+}
+.react-datepicker__current-month{ 
+  color: #6a71f3 !important;
+}
+.react-datepicker__day--in-selecting-range, .react-datepicker__day--in-range{
+  background-color: #6573ef !important;
+  color: #ffffff !important;
+}
+.react-datepicker__day-name{
+  color: #ffffff !important;
+} 
+
+ @keyframes expand {
+    0% {
+      transform: translate(-50%, -50%) scale(0);
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(200);
+    }
+  }
+
+  .animate-expand {
+    animation: expand 0.8s ease-out forwards;
+  }
+
+ 
+.react-datepicker__header, .react-datepicker__header--time ,.react-datepicker__header--time--only ,.react-datepicker__time-list-item  {  
+ background-color: #0000000a !important;
+  backdrop-filter: blur(50px) !important;
+  border-color: #4e56f3a8 !important;
+}
+
+.recharts-wrapper:focus-visible{
+  outline: none !important;
+}
+
+ .color-empty {
+    fill: #151B23 !important;
+}
+.color-github-dark-1 {
+    fill: #0e4429;
+}
+.color-github-dark-2 {
+    fill: #006d32;
+}
+.color-github-dark-3 {
+    fill: #26a641;
+}
+.color-github-dark-4 {
+    fill: #39d353;
+}
+ 
+
+#heatmap-tooltip {
+    background-color: #ffffff35 !important; /* dark gray */
+    color: #fff !important;
+    /* border:1px solid #ffffff1b !important; light gray */
+    border-radius: 8px;
+    font-size: 12px;
+}
+.react-calendar-heatmap rect {
+    outline: none;
+}
+
+.react-calendar-heatmap rect:focus {
+    outline: none;
+}
+
+.react-calendar-heatmap rect:hover {
+    stroke: #ffffff00 !important;
+}
+
+.navbaranimation{
+  animation: navbaranimation 0.8s ease-in-out forwards;
+}
+
+@keyframes navbaranimation {
+  0% {
+    transform: translateY(-200px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+.appeartext {
+  animation: appeartext 0.9s ease-in-out forwards;
+}
+@keyframes appeartext {
+  0% {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  50% {
+      opacity: 0.5;
+      transform: translateY(10px);
+    }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heroimgshadow {
+  animation: heroimgshadow 1.8s ease-in-out ;   
+}
+.whyshadow {
+  box-shadow: 0px -10px 20px 4px #ffffff;
+  animation: heroimgshadow 1.8s ease-in-out ;   
+}
+
+@keyframes heroimgshadow {
+  0% {
+    opacity: 0;
+    transform: translateY(200px);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.logoanimation:hover {
+  animation: logoanimation 0.2s linear ;
+}
+  
+  
+@keyframes logoanimation {
+  0%  {transform: rotate(0deg)}
+  100% {transform: rotate(560deg)}
+}
+.boxanimation{
+  animation: boxanimation 0.8s ease-in-out forwards;
+}
+@keyframes boxanimation {
+  0% {
+    transform: translateY(100px);
+    scale: 0.1;
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0px);
+    scale: 1;
+    opacity: 1;
+  }
+}
+.slogo {
+  background: rgb(17, 17, 17);
+  background: linear-gradient(179deg, #ffffff 50%, #090a1500 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.buttongred{
+    background: rgb(17, 17, 17);
+    background: linear-gradient(359deg, #ffffff3b 4%, #090a1500 85%);
+}
+ @keyframes fade-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scale-up {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+  }
+  .animate-slide-up {
+    animation: slide-up 0.8s ease-out forwards;
+  }
+  .animate-scale-up {
+    animation: scale-up 0.8s ease-out forwards;
+  }
+
+.goldengred{
+  background: #836B4F;
+/* background: linear-gradient(246deg, #a27746e0 0%, #dccfb53b 100%); */
+background: radial-gradient(circle,#b88244e0 0%, #dccfb53b 100%);
+
 }
